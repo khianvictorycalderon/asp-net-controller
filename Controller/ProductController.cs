@@ -15,5 +15,12 @@ namespace MyApi.Controllers
             new Product { Id = 2, Name = "Mouse", Price = 25 },
             new Product { Id = 3, Name = "Keyboard", Price = 60 }
         };
+
+        // GET: api/products
+        [HttpGet]
+        public IActionResult GetAll()
+        {
+            return Ok(products); // Similar to retrieving actual items from database
+        }
     }
 }
