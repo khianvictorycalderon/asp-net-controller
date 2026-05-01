@@ -16,3 +16,15 @@ builder.Services.AddCors(options =>
         .AllowAnyMethod();
    });
 });
+
+// Add this for controllers
+builder.Services.AddControllers();
+
+var app = builder.Build();
+
+app.UseCors("CorsPolicy");
+
+// Map controllers
+app.MapControllers();
+
+app.Run();
