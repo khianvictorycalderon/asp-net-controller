@@ -6,3 +6,13 @@ Env.Load();
 var origins = Environment.GetEnvironmentVariable("ALLOWED_ORIGINS")
     ?.Split(",", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
     ?? Array.Empty<string>();
+
+builder.Services.AddCors(options =>
+{
+   options.AddPolicy("CorsPolicy", policy =>
+   {
+       policy.WithOrigins(origins)
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+   });
+});
