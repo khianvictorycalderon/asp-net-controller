@@ -33,5 +33,21 @@ namespace MyApi.Controllers
 
             return Ok(product);
         }
+
+        // POST: api/products
+        [HttpPost]
+        public IActionResult Create([FromBody] Product product)
+        {
+            product.Id = products.Any()
+                ? products.Max(p => p.Id) + 1
+                : 1;
+            products.Add(product);
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = product.Id },
+                product
+            );
+        }
     }
 }
