@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using MyApi.Models;
+using asp_net_controller.Models;
 using System.Linq; // The FirstOrDefault(), Where(), Select(), Any(), Count(), etc...
 
-namespace MyApi.Controllers
+namespace asp_net_controller.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

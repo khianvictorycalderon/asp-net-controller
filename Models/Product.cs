@@ -1,4 +1,4 @@
-namespace MyApi.Models
+namespace asp_net_controller.Models
 {
     public class Product
     {
