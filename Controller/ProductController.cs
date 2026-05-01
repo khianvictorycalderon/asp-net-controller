@@ -22,5 +22,16 @@ namespace MyApi.Controllers
         {
             return Ok(products); // Similar to retrieving actual items from database
         }
+
+        // GET: api/products/{id}
+        [HttpGet("{id}")]
+        public IActionResult GetById(int id)
+        {
+            var product = products.FirstOrDefault(p => p.Id == id);
+            if (product == null)
+                return NotFound(new { message = "Product not found" });
+
+            return Ok(product);
+        }
     }
 }
