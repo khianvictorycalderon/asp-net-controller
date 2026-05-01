@@ -49,5 +49,23 @@ namespace MyApi.Controllers
                 product
             );
         }
+
+        // PATCH: api/products/{id}
+        [HttpPatch("{id}")]
+        public IActionResult Update(int id, [FromBody] Product updatedProduct)
+        {
+            var product = products.FirstOrDefault(p => p.Id == id);
+            
+            if (product == null)
+                return NotFound();
+            
+            if (!string.IsNullOrEmpty(updatedProduct.Name))
+                product.Name = updatedProduct.Name;
+
+            if (updatedProduct.Price > 0)
+                product.Price = updatedProduct.Price;
+
+            return NoContent();
+        }
     }
 }
